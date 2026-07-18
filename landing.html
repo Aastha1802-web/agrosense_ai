@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroSenseAI – Smart Irrigation</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+  </script>
+
+  <style>
+    /* Apply Times New Roman font globally */
+    body, h1, h2, h3, h4, h5, h6, p, label, button, input, select, option, textarea {
+      font-family: 'Times New Roman', Times, serif !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cover bg-center bg-no-repeat transition-colors duration-500"
+      style="background-image: url('https://images.pexels.com/photos/2582569/pexels-photo-2582569.jpeg');">
+
+  <!-- Header -->
+  <header class="text-center py-10">
+    <h1 class="text-5xl md:text-8xl font-extrabold text-green-800 dark:text-green-400 inline-block px-6 py-4 rounded-xl bg-white/90 dark:bg-gray-800/80">
+      🌾 AgroSenseAI
+    </h1>
+
+    <button onclick="toggleDarkMode()" class="mt-4 px-4 py-2 rounded bg-green-700 dark:bg-green-500 text-white hover:bg-green-600 dark:hover:bg-green-600 transition">
+      🌓 Toggle Dark Mode
+    </button>
+  </header>
+
+  <!-- Form with Side Panels -->
+  <main class="max-w-6xl mx-auto bg-white/80 dark:bg-gray-800/80 shadow-lg rounded-3xl p-8 mb-12 grid md:grid-cols-2 gap-8">
+
+    <!-- Left Panel: Farm Details -->
+    <div class="bg-green-50 dark:bg-green-900 rounded-2xl p-6 shadow-inner">
+      <h2 class="text-2xl font-bold text-green-800 dark:text-green-200 mb-6 text-center">🌱 Farm Details</h2>
+      <form method="post" class="space-y-6">
+
+
+          <div class="mb-4">
+              <div class="bg-red-100 dark:bg-red-700 text-red-800 dark:text-red-200 p-3 rounded">{{ msg }}</div>
+        
+          </div>
+        
+
+        <!-- Crop -->
+        <div>
+          <label class="block text-lg font-bold text-green-800 dark:text-green-400 tracking-wide">🌿 Crop</label>
+          <input type="text" name="crop" list="crop_list" placeholder="Select crop"
+                 class="w-full mt-2 p-2 border rounded bg-green-50 dark:bg-green-900 text-gray-800 dark:text-green-200 placeholder-green-500 dark:placeholder-green-300 focus:ring-2 focus:ring-green-500">
+          <datalist id="crop_list">
+          
+              <option value="{{ c }}"></option>
+          
+          </datalist>
+        </div>
+
+        <!-- Soil -->
+        <div>
+          <label class="block text-lg font-bold text-green-800 dark:text-green-400 tracking-wide">🌱 Soil Type</label>
+          <input type="text" name="soil" list="soil_list" placeholder="Select soil type"
+                 class="w-full mt-2 p-2 border rounded bg-green-50 dark:bg-green-900 text-gray-800 dark:text-green-200 placeholder-green-500 dark:placeholder-green-300 focus:ring-2 focus:ring-green-500">
+          <datalist id="soil_list">
+            {% for s in soils %}
+              <option value="{{ s }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+
+        <!-- Area -->
+        <div>
+          <label class="block text-lg font-bold text-green-800 dark:text-green-400 tracking-wide">🌾 Area (ha)</label>
+          <input type="number" name="area" step="0.01" placeholder="Enter area in hectares"
+                 class="w-full mt-2 p-2 border rounded bg-green-50 dark:bg-green-900 text-gray-800 dark:text-green-200 placeholder-green-500 dark:placeholder-green-300 focus:ring-2 focus:ring-green-500">
+        </div>
+
+        <!-- Season -->
+        <div>
+          <label class="block text-lg font-bold text-green-800 dark:text-green-400 tracking-wide">📅 Season</label>
+          <input type="text" name="season" list="season_list" placeholder="Select season"
+                 class="w-full mt-2 p-2 border rounded bg-green-50 dark:bg-green-900 text-gray-800 dark:text-green-200 placeholder-green-500 dark:placeholder-green-300 focus:ring-2 focus:ring-green-500">
+          <datalist id="season_list">
+            {% for s in seasons %}
+              <option value="{{ s }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+
+        <!-- City -->
+        <div>
+          <label class="block text-lg font-bold text-green-800 dark:text-green-400 tracking-wide">🏙️ City (optional)</label>
+          <input type="text" name="city" placeholder="e.g., Jaipur"
+                 class="w-full mt-2 p-2 border rounded bg-green-50 dark:bg-green-900 text-gray-800 dark:text-green-200 placeholder-green-500 dark:placeholder-green-300 focus:ring-2 focus:ring-green-500">
+        </div>
+
+    </div> <!-- End Left Panel -->
+
+    <!-- Right Panel: Weather & Pesticide Inputs -->
+    <div class="bg-blue-50 dark:bg-blue-900 rounded-2xl p-6 shadow-inner">
+      <h2 class="text-2xl font-bold text-blue-800 dark:text-blue-200 mb-6 text-center">🌦️ Weather Inputs</h2>
+
+      <!-- Manual Weather Inputs -->
+      <label class="flex items-center space-x-2 mb-4">
+        <input type="checkbox" name="use_manual" class="h-4 w-4 text-green-600">
+        <span class="text-gray-700 dark:text-gray-300 font-semibold">Use manual weather inputs</span>
+      </label>
+
+      <div class="grid grid-cols-1 gap-6">
+        <div>
+          <label class="block text-lg font-bold text-blue-800 dark:text-blue-200 tracking-wide">🌡️ Temperature (°C)</label>
+          <input type="number" step="0.1" name="manual_temp" placeholder="Enter temperature"
+                 class="w-full mt-2 p-2 border rounded bg-blue-50 dark:bg-blue-800 text-gray-800 dark:text-blue-200 placeholder-blue-500 dark:placeholder-blue-300 focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-lg font-bold text-blue-800 dark:text-blue-200 tracking-wide">💧 Humidity (%)</label>
+          <input type="number" step="0.1" name="manual_humidity" placeholder="Enter humidity"
+                 class="w-full mt-2 p-2 border rounded bg-blue-50 dark:bg-blue-800 text-gray-800 dark:text-blue-200 placeholder-blue-500 dark:placeholder-blue-300 focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-lg font-bold text-blue-800 dark:text-blue-200 tracking-wide">🌧️ Precipitation (mm)</label>
+          <input type="number" step="0.1" name="manual_precip" placeholder="Enter precipitation"
+                 class="w-full mt-2 p-2 border rounded bg-blue-50 dark:bg-blue-800 text-gray-800 dark:text-blue-200 placeholder-blue-500 dark:placeholder-blue-300 focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+
+      <!-- Pesticide Recommendation Section -->
+      <div class="bg-yellow-50 dark:bg-yellow-900 rounded-2xl p-6 shadow-inner mt-6">
+        <h2 class="text-2xl font-bold text-yellow-800 dark:text-yellow-200 mb-6 text-center">🧪 Pesticide Recommendation</h2>
+
+        <!-- Checkbox to enable pesticide advice -->
+        <label class="flex items-center space-x-2 mb-4">
+          <input type="checkbox" name="get_pesticide_advice" class="h-4 w-4 text-yellow-600">
+          <span class="text-gray-700 dark:text-gray-300 font-semibold">Check to get pesticide recommendation</span>
+        </label>
+
+        <div class="grid grid-cols-1 gap-6">
+          <div>
+            <label class="block text-lg font-bold text-yellow-800 dark:text-yellow-200 tracking-wide">Target Pest / Disease (optional)</label>
+            <input type="text" name="pest_target" placeholder="E.g., Aphids, Powdery Mildew"
+                   class="w-full mt-2 p-2 border rounded bg-yellow-50 dark:bg-yellow-800 text-gray-800 dark:text-yellow-200 placeholder-yellow-500 dark:placeholder-yellow-300 focus:ring-2 focus:ring-yellow-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center mt-6">
+        <button type="submit"
+                class="bg-green-700 text-white px-8 py-3 rounded-lg text-lg hover:bg-green-600 dark:bg-green-800 dark:hover:bg-green-700 transition">
+          🌿 Get Recommendation
+        </button>
+      </div>
+
+      </form>
+    </div> <!-- End Right Panel -->
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-500 dark:text-gray-400 py-4 text-sm">
+    © 2025 AgroSenseAI — Smart Irrigation Prototype
+  </footer>
+
+</body>
+</html>
